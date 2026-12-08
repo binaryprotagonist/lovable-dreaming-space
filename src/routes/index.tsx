@@ -54,7 +54,7 @@ function Home() {
         <div className="absolute inset-0 hero-overlay" />
         <div className="relative mx-auto w-full max-w-7xl px-6 text-center text-cream animate-rise">
           <p className="eyebrow mb-6">Luxury Fragrance House · India</p>
-          <h1 className="mx-auto max-w-4xl text-5xl leading-[1.05] md:text-8xl">
+          <h1 className="mx-auto max-w-4xl text-4xl leading-[1.1] sm:text-5xl md:text-6xl lg:text-7xl">
             Where Royal Traditions Meet the Art of{" "}
             <em className="font-accent text-gold-soft">Fragrance.</em>
           </h1>
