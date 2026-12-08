@@ -3,20 +3,17 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Menu, X, MessageCircle, Instagram, Mail, Phone } from "lucide-react";
 import { CONTACT, whatsappLink } from "@/lib/site-data";
 
-// Full site map (used by the footer)
+// Site map (used by the header and footer)
 const nav = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About Us" },
   { to: "/services", label: "Our Services" },
-  { to: "/products", label: "Our Products" },
-  { to: "/fragrances", label: "Fragrance Collection" },
   { to: "/gallery", label: "Gallery" },
   { to: "/why-choose-us", label: "Why Choose Us" },
   { to: "/contact", label: "Contact Us" },
 ] as const;
 
-// Header navigation: "Our Products" category removed
-const headerNav = nav.filter((n) => n.to !== "/products");
+const headerNav = nav;
 
 export function Logo({ center = false }: { center?: boolean }) {
   return (

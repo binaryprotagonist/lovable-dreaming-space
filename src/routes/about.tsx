@@ -15,7 +15,7 @@ export const Route = createFileRoute("/about")({
 function About() {
   return (
     <>
-      <PageHero eyebrow="About Us" title="The Story Behind MEHKAM LUXE" image={images.stillLife} />
+      <PageHero eyebrow="About Us" title="The Story Behind MEHKAM LUXE" image={images.hero} />
       <section className="jaali py-28">
         <div className="mx-auto max-w-3xl px-6 text-center">
           <SectionTitle eyebrow="Our Story" title="Fragrance as an Emotion" />
@@ -41,7 +41,7 @@ function About() {
         </div>
       </section>
       <section className="grid md:grid-cols-2">
-        <img src={images.hero} alt="Palace celebration" loading="lazy" className="h-96 w-full object-cover md:h-[32rem]" />
+        <img src={images.festival} alt="Festive celebration" loading="lazy" className="h-96 w-full object-cover md:h-[32rem]" />
         <div className="flex flex-col items-start justify-center bg-ivory p-12 md:p-20">
           <p className="eyebrow mb-4">Begin Your Story</p>
           <h2 className="text-4xl text-royal md:text-5xl">An atmosphere your guests will remember.</h2>

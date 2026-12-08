@@ -22,7 +22,7 @@ const steps = [
 function Services() {
   return (
     <>
-      <PageHero eyebrow="Our Services" title="Fragrance Experiences for Every Occasion." image={images.festival} />
+      <PageHero eyebrow="Our Services" title="Fragrance Experiences for Every Occasion." image={images.hero} />
       <section className="py-20">
         {services.map((s, i) => (
           <div key={s.id} id={s.id} className="mx-auto grid max-w-6xl scroll-mt-28 items-center gap-12 px-6 py-14 md:grid-cols-2">

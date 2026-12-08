@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Sparkles, Cpu, CalendarHeart, Gem } from "lucide-react";
 import { SectionTitle, FinalCta, Ornament } from "@/components/site";
-import { images, services, products, families, gallery } from "@/lib/site-data";
+import { images, services, gallery } from "@/lib/site-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -41,7 +41,7 @@ function Home() {
 
       <section className="jaali py-28">
         <div className="mx-auto grid max-w-6xl items-center gap-16 px-6 md:grid-cols-2">
-          <div className="arch-frame mx-auto w-full max-w-sm"><img src={images.stillLife} alt="Attar bottles in a carved jharokha" className="arch aspect-[4/5] w-full object-cover" /></div>
+          <div className="arch-frame mx-auto w-full max-w-sm"><img src={images.festival} alt="Guests celebrating a festive occasion" className="arch aspect-[4/5] w-full object-cover" /></div>
           <div>
             <p className="eyebrow mb-4">Our Essence</p>
             <h2 className="text-5xl text-royal">The Essence of MEHKAM LUXE</h2>
@@ -67,35 +67,6 @@ function Home() {
         </div>
       </section>
 
-      <section className="bg-ivory py-28">
-        <div className="mx-auto max-w-7xl px-6">
-          <SectionTitle eyebrow="Our Products" title="Fragrance Solutions">Automatic fragrance machines, diffusers and curated fragrance oils.</SectionTitle>
-          <div className="grid gap-8 md:grid-cols-3">
-            {products.slice(0, 3).map((p) => (
-              <Link key={p.slug} to="/products/$slug" params={{ slug: p.slug }} className="card-lift bg-cream">
-                <img src={p.image} alt={p.name} loading="lazy" className="aspect-square w-full object-cover" />
-                <div className="p-6"><h3 className="text-2xl text-royal">{p.name}</h3><p className="mt-2 text-sm text-muted-foreground">{p.description}</p></div>
-              </Link>
-            ))}
-          </div>
-          <div className="mt-12 text-center"><Link to="/products" className="btn-royal">View Products</Link></div>
-        </div>
-      </section>
-
-      <section className="jaali-dark py-28 text-cream">
-        <div className="mx-auto max-w-7xl px-6">
-          <SectionTitle eyebrow="Fragrance Collection" title="A World of Exquisite Fragrances" light />
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
-            {families.map((f) => (
-              <Link key={f} to="/fragrances" search={{ family: f }} className="arch group border border-gold/40 px-4 pb-10 pt-16 text-center transition hover:bg-gold hover:text-charcoal">
-                <p className="font-display text-3xl">{f}</p>
-                <p className="eyebrow mt-3 group-hover:text-charcoal">Explore</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="py-28">
         <div className="mx-auto max-w-7xl px-6">
           <SectionTitle eyebrow="Why MEHKAM LUXE" title="The Art of Atmosphere" />
@@ -108,6 +79,7 @@ function Home() {
               </div>
             ))}
           </div>
+          <div className="mt-12 text-center"><Link to="/why-choose-us" className="btn-gold-outline text-royal">Why Choose Us</Link></div>
         </div>
       </section>
 
