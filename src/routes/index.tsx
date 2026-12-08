@@ -47,8 +47,8 @@ function Home() {
     <>
       <section className="relative flex min-h-[92vh] items-center overflow-hidden">
         <img
-          src={images.hero}
-          alt="Royal Indian palace courtyard prepared for a wedding"
+          src={images.homeHero}
+          alt="Floral wedding mandap in front of a palace at dusk"
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 hero-overlay" />

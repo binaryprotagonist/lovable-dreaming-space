@@ -1,10 +1,11 @@
 import hero from "@/assets/hero.jpg";
+import homeHero from "@/assets/home-hero.jpg";
 import wedding from "@/assets/wedding.jpg";
 import corporate from "@/assets/corporate.jpg";
 import festival from "@/assets/festival.jpg";
 import privateImg from "@/assets/private.jpg";
 
-export const images = { hero, wedding, corporate, festival, private: privateImg };
+export const images = { hero, homeHero, wedding, corporate, festival, private: privateImg };
 
 // Replace with the real business number (country code, no +).
 export const WHATSAPP_NUMBER = "910000000000";
