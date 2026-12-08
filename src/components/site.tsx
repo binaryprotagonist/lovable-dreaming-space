@@ -1,8 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Menu, X, MessageCircle, Instagram, Mail, Phone } from "lucide-react";
 import { CONTACT, whatsappLink } from "@/lib/site-data";
 
+// Full site map (used by the footer)
 const nav = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About Us" },
@@ -14,38 +15,97 @@ const nav = [
   { to: "/contact", label: "Contact Us" },
 ] as const;
 
-export function Logo() {
+// Header navigation: "Our Products" category removed
+const headerNav = nav.filter((n) => n.to !== "/products");
+const navLeft = headerNav.slice(0, 4);
+const navRight = headerNav.slice(4);
+
+export function Logo({ center = false }: { center?: boolean }) {
   return (
-    <Link to="/" className="flex flex-col leading-none">
-      <span className="font-display text-2xl tracking-[0.25em] text-royal">MEHKAM</span>
+    <Link to="/" className={`flex flex-col leading-none ${center ? "items-center text-center" : ""}`}>
+      <span className="font-display text-2xl tracking-[0.25em] text-royal md:text-3xl">MEHKAM</span>
       <span className="eyebrow mt-1 text-[0.6rem]">L U X E</span>
     </Link>
   );
 }
 
+const navLinkClass =
+  "relative py-1 text-[0.7rem] uppercase tracking-[0.2em] text-foreground/80 transition-colors hover:text-gold " +
+  "after:absolute after:left-0 after:-bottom-0.5 after:h-px after:w-0 after:bg-gold after:transition-all after:duration-500 hover:after:w-full";
+
+function Diamond() {
+  return <span className="inline-block size-1.5 rotate-45 bg-gold" aria-hidden />;
+}
+
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-50 border-b bg-cream/90 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <Logo />
-        <nav className="hidden items-center gap-6 xl:flex">
-          {nav.map((n) => (
+    <header className="sticky top-0 z-50 border-b border-gold/40 bg-cream/95 shadow-[0_10px_30px_-20px_rgba(85,58,45,0.35)] backdrop-blur">
+      {/* Royal tagline strip: collapses once the visitor scrolls */}
+      <div className={`grid transition-[grid-template-rows] duration-500 ${scrolled ? "grid-rows-[0fr]" : "grid-rows-[1fr]"}`}>
+        <div className="overflow-hidden">
+          <div className="jaali-dark border-b border-gold/30 text-cream">
+            <div className="mx-auto flex max-w-7xl items-center justify-center gap-4 px-6 py-2">
+              <span className="hidden h-px w-12 bg-gradient-to-r from-transparent to-gold sm:block" />
+              <Diamond />
+              <p className="font-display text-[0.8rem] italic uppercase tracking-[0.4em] text-gold-soft sm:text-sm">
+                The Royal Art of Fragrance
+              </p>
+              <Diamond />
+              <span className="hidden h-px w-12 bg-gradient-to-l from-transparent to-gold sm:block" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className={`mx-auto flex max-w-7xl items-center justify-between px-6 transition-all duration-500 ${scrolled ? "py-3" : "py-5"}`}>
+        {/* Desktop: left links | centered crest | right links + CTA */}
+        <nav className="hidden flex-1 items-center justify-end gap-7 pr-10 xl:flex" aria-label="Primary">
+          {navLeft.map((n) => (
             <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/" }}
-              className="text-[0.7rem] uppercase tracking-[0.18em] text-foreground/80 transition-colors hover:text-gold"
-              activeProps={{ className: "text-gold" }}>
+              className={navLinkClass} activeProps={{ className: "text-gold after:w-full" }}>
               {n.label}
             </Link>
           ))}
-          <Link to="/contact" className="btn-royal">Enquire Now</Link>
         </nav>
-        <button className="xl:hidden text-royal" onClick={() => setOpen(true)} aria-label="Open menu"><Menu /></button>
+
+        <div className="xl:hidden"><Logo /></div>
+        <div className="hidden xl:block"><Logo center /></div>
+
+        <nav className="hidden flex-1 items-center justify-start gap-7 pl-10 xl:flex" aria-label="Secondary">
+          {navRight.map((n) => (
+            <Link key={n.to} to={n.to}
+              className={navLinkClass} activeProps={{ className: "text-gold after:w-full" }}>
+              {n.label}
+            </Link>
+          ))}
+          <Link to="/contact" className="btn-royal ml-2 !px-5 !py-3">Enquire Now</Link>
+        </nav>
+
+        <button className="text-royal xl:hidden" onClick={() => setOpen(true)} aria-label="Open menu"><Menu /></button>
       </div>
+
+      {/* Gold hairline accent */}
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-gold/60 to-transparent" />
+
       {open && (
         <div className="fixed inset-0 z-50 jaali-dark text-cream animate-in fade-in">
           <div className="flex justify-end p-6"><button onClick={() => setOpen(false)} aria-label="Close menu"><X /></button></div>
-          <nav className="flex flex-col items-center gap-5 pt-4">
-            {nav.map((n) => (
+          <div className="flex flex-col items-center gap-3 pt-2">
+            <p className="font-display text-sm italic uppercase tracking-[0.4em] text-gold-soft">The Royal Art of Fragrance</p>
+            <div className="gold-rule"><Diamond /></div>
+          </div>
+          <nav className="flex flex-col items-center gap-5 pt-8">
+            {headerNav.map((n) => (
               <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="font-display text-3xl hover:text-gold">{n.label}</Link>
             ))}
             <Link to="/contact" onClick={() => setOpen(false)} className="btn-gold-outline mt-6">Enquire Now</Link>
