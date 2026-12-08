@@ -46,68 +46,90 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // While the mobile menu is open: lock page scroll and close on Escape.
+  useEffect(() => {
+    if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   return (
-    <header className="sticky top-0 z-50 border-b border-gold/40 bg-cream/95 shadow-[0_10px_30px_-20px_rgba(85,58,45,0.35)] backdrop-blur">
-      {/* Royal tagline strip: collapses once the visitor scrolls */}
-      <div
-        className={`grid transition-[grid-template-rows] duration-500 ${scrolled ? "grid-rows-[0fr]" : "grid-rows-[1fr]"}`}
-      >
-        <div className="overflow-hidden">
-          <div className="jaali-dark border-b border-gold/30 text-cream">
-            <div className="mx-auto flex max-w-7xl items-center justify-center gap-4 px-6 py-2">
-              <span className="hidden h-px w-12 bg-gradient-to-r from-transparent to-gold sm:block" />
-              <Diamond />
-              <p className="font-display text-[0.8rem] italic uppercase tracking-[0.4em] text-gold-soft sm:text-sm">
-                The Royal Art of Fragrance
-              </p>
-              <Diamond />
-              <span className="hidden h-px w-12 bg-gradient-to-l from-transparent to-gold sm:block" />
+    <>
+      <header className="sticky top-0 z-50 border-b border-gold/40 bg-cream/95 shadow-[0_10px_30px_-20px_rgba(85,58,45,0.35)] backdrop-blur">
+        {/* Royal tagline strip: collapses once the visitor scrolls */}
+        <div
+          className={`grid transition-[grid-template-rows] duration-500 ${scrolled ? "grid-rows-[0fr]" : "grid-rows-[1fr]"}`}
+        >
+          <div className="overflow-hidden">
+            <div className="jaali-dark border-b border-gold/30 text-cream">
+              <div className="mx-auto flex max-w-7xl items-center justify-center gap-4 px-6 py-2">
+                <span className="hidden h-px w-12 bg-gradient-to-r from-transparent to-gold sm:block" />
+                <Diamond />
+                <p className="font-display text-[0.8rem] italic uppercase tracking-[0.4em] text-gold-soft sm:text-sm">
+                  The Royal Art of Fragrance
+                </p>
+                <Diamond />
+                <span className="hidden h-px w-12 bg-gradient-to-l from-transparent to-gold sm:block" />
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <div
-        className={`mx-auto flex max-w-7xl items-center justify-between gap-8 px-6 transition-all duration-500 ${scrolled ? "py-3" : "py-5"}`}
-      >
-        {/* Logo on the left */}
-        <Logo />
-
-        {/* Desktop: all links + CTA in a single line on the right */}
-        <nav
-          className="hidden items-center gap-5 whitespace-nowrap xl:flex 2xl:gap-7"
-          aria-label="Primary"
+        <div
+          className={`mx-auto flex max-w-7xl items-center justify-between gap-8 px-6 transition-all duration-500 ${scrolled ? "py-3" : "py-5"}`}
         >
-          {headerNav.map((n) => (
-            <Link
-              key={n.to}
-              to={n.to}
-              activeOptions={{ exact: n.to === "/" }}
-              className={navLinkClass}
-              activeProps={{ className: "text-gold after:w-full" }}
-            >
-              {n.label}
+          {/* Logo on the left */}
+          <Logo />
+
+          {/* Desktop: all links + CTA in a single line on the right */}
+          <nav
+            className="hidden items-center gap-5 whitespace-nowrap xl:flex 2xl:gap-7"
+            aria-label="Primary"
+          >
+            {headerNav.map((n) => (
+              <Link
+                key={n.to}
+                to={n.to}
+                activeOptions={{ exact: n.to === "/" }}
+                className={navLinkClass}
+                activeProps={{ className: "text-gold after:w-full" }}
+              >
+                {n.label}
+              </Link>
+            ))}
+            <Link to="/contact" className="btn-royal ml-1 whitespace-nowrap !px-5 !py-3">
+              Enquire Now
             </Link>
-          ))}
-          <Link to="/contact" className="btn-royal ml-1 whitespace-nowrap !px-5 !py-3">
-            Enquire Now
-          </Link>
-        </nav>
+          </nav>
 
-        <button
-          className="text-royal xl:hidden"
-          onClick={() => setOpen(true)}
-          aria-label="Open menu"
-        >
-          <Menu />
-        </button>
-      </div>
+          <button
+            className="text-royal xl:hidden"
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+          >
+            <Menu />
+          </button>
+        </div>
 
-      {/* Gold hairline accent */}
-      <div className="h-px w-full bg-gradient-to-r from-transparent via-gold/60 to-transparent" />
+        {/* Gold hairline accent */}
+        <div className="h-px w-full bg-gradient-to-r from-transparent via-gold/60 to-transparent" />
+      </header>
 
+      {/* Mobile menu lives outside <header>: the header's backdrop-blur would otherwise
+          trap this fixed overlay inside the header's own box. */}
       {open && (
-        <div className="fixed inset-0 z-50 jaali-dark text-cream animate-in fade-in">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          className="fixed inset-0 z-[60] overflow-y-auto jaali-dark pb-12 text-cream animate-in fade-in"
+        >
           <div className="flex justify-end p-6">
             <button onClick={() => setOpen(false)} aria-label="Close menu">
               <X />
@@ -138,7 +160,7 @@ export function Header() {
           </nav>
         </div>
       )}
-    </header>
+    </>
   );
 }
 
