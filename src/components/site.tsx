@@ -17,8 +17,6 @@ const nav = [
 
 // Header navigation: "Our Products" category removed
 const headerNav = nav.filter((n) => n.to !== "/products");
-const navLeft = headerNav.slice(0, 4);
-const navRight = headerNav.slice(4);
 
 export function Logo({ center = false }: { center?: boolean }) {
   return (
@@ -30,7 +28,7 @@ export function Logo({ center = false }: { center?: boolean }) {
 }
 
 const navLinkClass =
-  "relative py-1 text-[0.7rem] uppercase tracking-[0.2em] text-foreground/80 transition-colors hover:text-gold " +
+  "relative whitespace-nowrap py-1 text-[0.7rem] uppercase tracking-[0.16em] text-foreground/80 transition-colors hover:text-gold " +
   "after:absolute after:left-0 after:-bottom-0.5 after:h-px after:w-0 after:bg-gold after:transition-all after:duration-500 hover:after:w-full";
 
 function Diamond() {
@@ -67,28 +65,19 @@ export function Header() {
         </div>
       </div>
 
-      <div className={`mx-auto flex max-w-7xl items-center justify-between px-6 transition-all duration-500 ${scrolled ? "py-3" : "py-5"}`}>
-        {/* Desktop: left links | centered crest | right links + CTA */}
-        <nav className="hidden flex-1 items-center justify-end gap-7 pr-10 xl:flex" aria-label="Primary">
-          {navLeft.map((n) => (
+      <div className={`mx-auto flex max-w-7xl items-center justify-between gap-8 px-6 transition-all duration-500 ${scrolled ? "py-3" : "py-5"}`}>
+        {/* Logo on the left */}
+        <Logo />
+
+        {/* Desktop: all links + CTA in a single line on the right */}
+        <nav className="hidden items-center gap-5 whitespace-nowrap xl:flex 2xl:gap-7" aria-label="Primary">
+          {headerNav.map((n) => (
             <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/" }}
               className={navLinkClass} activeProps={{ className: "text-gold after:w-full" }}>
               {n.label}
             </Link>
           ))}
-        </nav>
-
-        <div className="xl:hidden"><Logo /></div>
-        <div className="hidden xl:block"><Logo center /></div>
-
-        <nav className="hidden flex-1 items-center justify-start gap-7 pl-10 xl:flex" aria-label="Secondary">
-          {navRight.map((n) => (
-            <Link key={n.to} to={n.to}
-              className={navLinkClass} activeProps={{ className: "text-gold after:w-full" }}>
-              {n.label}
-            </Link>
-          ))}
-          <Link to="/contact" className="btn-royal ml-2 !px-5 !py-3">Enquire Now</Link>
+          <Link to="/contact" className="btn-royal ml-1 whitespace-nowrap !px-5 !py-3">Enquire Now</Link>
         </nav>
 
         <button className="text-royal xl:hidden" onClick={() => setOpen(true)} aria-label="Open menu"><Menu /></button>
