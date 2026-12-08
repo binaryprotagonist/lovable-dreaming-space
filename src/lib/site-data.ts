@@ -21,18 +21,44 @@ export function whatsappLink(text: string) {
 }
 
 export const services = [
-  { id: "weddings", title: "Wedding Fragrance Experiences", image: wedding,
-    text: "Fragrance solutions for wedding ceremonies, receptions, engagements and celebrations." },
-  { id: "corporate", title: "Corporate Events", image: corporate,
-    text: "Fragrance experiences for conferences, launches, exhibitions and professional gatherings." },
-  { id: "festivals", title: "Festivals & Celebrations", image: festival,
-    text: "Special fragrance experiences for festive occasions and celebrations." },
-  { id: "private", title: "Private Parties", image: privateImg,
-    text: "Personalised fragrance experiences for birthdays, anniversaries and private gatherings." },
+  {
+    id: "weddings",
+    title: "Wedding Fragrance Experiences",
+    image: wedding,
+    text: "Fragrance solutions for wedding ceremonies, receptions, engagements and celebrations.",
+  },
+  {
+    id: "corporate",
+    title: "Corporate Events",
+    image: corporate,
+    text: "Fragrance experiences for conferences, launches, exhibitions and professional gatherings.",
+  },
+  {
+    id: "festivals",
+    title: "Festivals & Celebrations",
+    image: festival,
+    text: "Special fragrance experiences for festive occasions and celebrations.",
+  },
+  {
+    id: "private",
+    title: "Private Parties",
+    image: privateImg,
+    text: "Personalised fragrance experiences for birthdays, anniversaries and private gatherings.",
+  },
 ];
 
-export const galleryCategories = ["All", "Weddings", "Corporate Events", "Festivals", "Private Celebrations"] as const;
-export const gallery: { src: string; cat: Exclude<(typeof galleryCategories)[number], "All">; caption: string }[] = [
+export const galleryCategories = [
+  "All",
+  "Weddings",
+  "Corporate Events",
+  "Festivals",
+  "Private Celebrations",
+] as const;
+export const gallery: {
+  src: string;
+  cat: Exclude<(typeof galleryCategories)[number], "All">;
+  caption: string;
+}[] = [
   { src: hero, cat: "Weddings", caption: "A palace courtyard prepared for the ceremony" },
   { src: wedding, cat: "Weddings", caption: "Candlelit mandap aisle" },
   { src: corporate, cat: "Corporate Events", caption: "Keynote and conference stage" },

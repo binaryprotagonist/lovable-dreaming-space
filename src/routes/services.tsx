@@ -3,12 +3,21 @@ import { PageHero, SectionTitle, FinalCta } from "@/components/site";
 import { images, services } from "@/lib/site-data";
 
 export const Route = createFileRoute("/services")({
-  head: () => ({ meta: [
-    { title: "Our Services — MEHKAM LUXE" },
-    { name: "description", content: "Fragrance experiences for weddings, corporate events, festivals and private parties." },
-    { property: "og:title", content: "Fragrance Experiences for Every Occasion" },
-    { property: "og:description", content: "Weddings, corporate events, festivals and private parties by MEHKAM LUXE." },
-  ] }),
+  head: () => ({
+    meta: [
+      { title: "Our Services — MEHKAM LUXE" },
+      {
+        name: "description",
+        content:
+          "Fragrance experiences for weddings, corporate events, festivals and private parties.",
+      },
+      { property: "og:title", content: "Fragrance Experiences for Every Occasion" },
+      {
+        property: "og:description",
+        content: "Weddings, corporate events, festivals and private parties by MEHKAM LUXE.",
+      },
+    ],
+  }),
   component: Services,
 });
 
@@ -22,18 +31,33 @@ const steps = [
 function Services() {
   return (
     <>
-      <PageHero eyebrow="Our Services" title="Fragrance Experiences for Every Occasion." image={images.hero} />
+      <PageHero
+        eyebrow="Our Services"
+        title="Fragrance Experiences for Every Occasion."
+        image={images.hero}
+      />
       <section className="py-20">
         {services.map((s, i) => (
-          <div key={s.id} id={s.id} className="mx-auto grid max-w-6xl scroll-mt-28 items-center gap-12 px-6 py-14 md:grid-cols-2">
+          <div
+            key={s.id}
+            id={s.id}
+            className="mx-auto grid max-w-6xl scroll-mt-28 items-center gap-12 px-6 py-14 md:grid-cols-2"
+          >
             <div className={`arch-frame mx-auto w-full max-w-sm ${i % 2 ? "md:order-2" : ""}`}>
-              <img src={s.image} alt={s.title} loading="lazy" className="arch aspect-[4/5] w-full object-cover" />
+              <img
+                src={s.image}
+                alt={s.title}
+                loading="lazy"
+                className="arch aspect-[4/5] w-full object-cover"
+              />
             </div>
             <div>
               <p className="eyebrow mb-3">Service 0{i + 1}</p>
               <h2 className="text-4xl text-royal md:text-5xl">{s.title}</h2>
               <p className="mt-5 leading-relaxed text-muted-foreground">{s.text}</p>
-              <Link to="/contact" search={{ service: s.title }} className="btn-royal mt-8">Enquire About This</Link>
+              <Link to="/contact" search={{ service: s.title }} className="btn-royal mt-8">
+                Enquire About This
+              </Link>
             </div>
           </div>
         ))}
