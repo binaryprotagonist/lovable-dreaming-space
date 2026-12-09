@@ -6,8 +6,8 @@
 
 @theme inline {
   --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Montserrat", system-ui, sans-serif;
-  --font-accent: "Playfair Display", Georgia, serif;
+  --font-sans: "Jost", "Montserrat", system-ui, sans-serif;
+  --font-accent: "Cormorant Garamond", Georgia, serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -37,20 +37,24 @@
   --color-cream: var(--cream);
   --color-royal: var(--royal);
   --color-charcoal: var(--charcoal);
+  --color-stone: var(--stone);
+  --color-espresso: var(--espresso);
 }
 
 :root {
-  --radius: 0.25rem;
-  --ivory: oklch(0.9 0.03 80);       /* #E9DCC5 */
-  --cream: oklch(0.95 0.015 75);     /* #F5EEE4 */
-  --gold: oklch(0.66 0.08 70);       /* #B18B58 */
-  --gold-soft: oklch(0.78 0.06 75);
-  --royal: oklch(0.35 0.04 45);      /* #553A2D */
-  --charcoal: oklch(0.25 0.01 60);   /* #29231F */
+  --radius: 0.125rem;
+  --ivory: oklch(0.93 0.015 80);     /* #ECE6DC soft stone panel */
+  --cream: oklch(0.975 0.006 80);    /* #F8F5F0 page */
+  --stone: oklch(0.87 0.012 75);     /* hairlines, quiet fills */
+  --gold: oklch(0.62 0.07 70);       /* #A27E50 muted bronze accent */
+  --gold-soft: oklch(0.8 0.05 75);
+  --royal: oklch(0.3 0.025 50);      /* #3A2C24 espresso text/buttons */
+  --espresso: oklch(0.22 0.012 55);  /* #1E1A17 dark sections */
+  --charcoal: oklch(0.24 0.008 60);
 
   --background: var(--cream);
   --foreground: var(--charcoal);
-  --card: oklch(0.97 0.01 75);
+  --card: oklch(0.99 0.004 80);
   --card-foreground: var(--charcoal);
   --popover: var(--cream);
   --popover-foreground: var(--charcoal);
@@ -59,17 +63,14 @@
   --secondary: var(--ivory);
   --secondary-foreground: var(--royal);
   --muted: var(--ivory);
-  --muted-foreground: oklch(0.45 0.03 50);
+  --muted-foreground: oklch(0.47 0.015 60);
   --accent: var(--gold);
   --accent-foreground: var(--charcoal);
   --destructive: oklch(0.55 0.2 27);
   --destructive-foreground: var(--cream);
-  --border: oklch(0.66 0.08 70 / 35%);
-  --input: oklch(0.66 0.08 70 / 45%);
+  --border: oklch(0.3 0.025 50 / 14%);
+  --input: oklch(0.3 0.025 50 / 22%);
   --ring: var(--gold);
-
-  --shadow-gold: 0 20px 50px -20px oklch(0.66 0.08 70 / 55%);
-  --gradient-dusk: linear-gradient(180deg, oklch(0.25 0.01 60 / 25%), oklch(0.25 0.01 60 / 80%));
 }
 
 @layer base {
@@ -79,76 +80,60 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    font-weight: 400;
+    font-weight: 300;
+    letter-spacing: 0.01em;
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; letter-spacing: 0.01em; }
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.005em; line-height: 1.1; }
 }
 
+/* Small uppercase label above headings */
 @utility eyebrow {
   font-family: var(--font-sans);
   font-size: 0.7rem;
-  letter-spacing: 0.32em;
+  font-weight: 400;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--gold);
 }
 
+/* Solid espresso button */
 @utility btn-royal {
-  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-  padding: .9rem 1.8rem; font-size: .72rem; letter-spacing: .22em; text-transform: uppercase;
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  padding: 1rem 2rem; font-size: .7rem; font-weight: 400; letter-spacing: .24em; text-transform: uppercase;
   background: var(--royal); color: var(--cream); border: 1px solid var(--royal);
-  transition: all .4s ease;
-  &:hover { background: var(--gold); border-color: var(--gold); color: var(--charcoal); box-shadow: var(--shadow-gold); }
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease;
+  &:hover { background: var(--espresso); border-color: var(--espresso); }
 }
 
+/* Hairline outline button; inherits text colour so it works on light and dark */
 @utility btn-gold-outline {
-  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-  padding: .9rem 1.8rem; font-size: .72rem; letter-spacing: .22em; text-transform: uppercase;
-  border: 1px solid var(--gold); color: inherit; background: transparent;
-  transition: all .4s ease;
-  &:hover { background: var(--gold); color: var(--charcoal); }
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  padding: 1rem 2rem; font-size: .7rem; font-weight: 400; letter-spacing: .24em; text-transform: uppercase;
+  border: 1px solid currentColor; color: inherit; background: transparent;
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease;
+  &:hover { background: var(--gold); border-color: var(--gold); color: var(--espresso); }
 }
 
-@utility arch {
-  border-radius: 999px 999px 0 0;
-  overflow: hidden;
+/* Text link with arrow, used in lists and cards */
+@utility link-arrow {
+  display: inline-flex; align-items: center; gap: .6rem;
+  font-size: .7rem; font-weight: 400; letter-spacing: .24em; text-transform: uppercase;
+  border-bottom: 1px solid var(--gold); padding-bottom: .35rem;
+  transition: gap .35s ease, color .35s ease;
+  &:hover { gap: 1rem; color: var(--gold); }
 }
 
-@utility arch-frame {
-  position: relative;
-  &::before {
-    content: ""; position: absolute; inset: -12px; border: 1px solid var(--gold);
-    border-radius: 999px 999px 0 0; pointer-events: none;
-  }
+/* Dark gradient over photos: heavier on the left, where hero text sits */
+@utility hero-overlay {
+  background:
+    linear-gradient(90deg, oklch(0.18 0.01 55 / 88%) 0%, oklch(0.18 0.01 55 / 62%) 45%, oklch(0.18 0.01 55 / 25%) 100%),
+    linear-gradient(0deg, oklch(0.18 0.01 55 / 45%), transparent 40%);
 }
 
-@utility jaali {
-  background-color: var(--cream);
-  background-image:
-    radial-gradient(circle at 50% 50%, transparent 9px, oklch(0.66 0.08 70 / 12%) 10px, transparent 11px),
-    radial-gradient(circle at 0 0, transparent 9px, oklch(0.66 0.08 70 / 12%) 10px, transparent 11px);
-  background-size: 28px 28px;
+@utility img-zoom {
+  transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
 }
 
-@utility jaali-dark {
-  background-color: var(--charcoal);
-  background-image:
-    radial-gradient(circle at 50% 50%, transparent 9px, oklch(0.66 0.08 70 / 14%) 10px, transparent 11px),
-    radial-gradient(circle at 0 0, transparent 9px, oklch(0.66 0.08 70 / 14%) 10px, transparent 11px);
-  background-size: 28px 28px;
-}
-
-@utility gold-rule {
-  display: flex; align-items: center; gap: .75rem; color: var(--gold);
-  &::before, &::after { content: ""; height: 1px; width: 3rem; background: var(--gold); }
-}
-
-@utility hero-overlay { background: var(--gradient-dusk); }
-
-@utility card-lift {
-  transition: transform .5s ease, box-shadow .5s ease;
-  &:hover { transform: translateY(-6px); box-shadow: var(--shadow-gold); }
-}
-
-@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @utility animate-rise { animation: rise 1s cubic-bezier(.2,.7,.2,1) both; }

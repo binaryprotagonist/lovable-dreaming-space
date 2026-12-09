@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageHero, SectionTitle, FinalCta } from "@/components/site";
+import { ArrowRight } from "lucide-react";
+import { PageHero, FinalCta } from "@/components/site";
 import { images } from "@/lib/site-data";
 
 export const Route = createFileRoute("/about")({
@@ -9,7 +10,7 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "The story behind MEHKAM LUXE, a luxury fragrance experience brand transforming celebrations.",
+          "The story behind MEHKAM LUXE, a luxury scent house creating signature fragrance experiences for spaces and celebrations.",
       },
       { property: "og:title", content: "The Story Behind MEHKAM LUXE" },
       {
@@ -21,69 +22,79 @@ export const Route = createFileRoute("/about")({
   component: About,
 });
 
+const values = [
+  [
+    "Our Vision",
+    "To make fragrance an essential part of memorable spaces and extraordinary celebrations.",
+  ],
+  [
+    "Our Mission",
+    "To bring together premium fragrances, modern diffusion solutions and personalised service.",
+  ],
+  [
+    "Our Philosophy",
+    "Every space and occasion has its own identity. Its fragrance should be just as distinctive.",
+  ],
+];
+
 function About() {
   return (
     <>
-      <PageHero eyebrow="About Us" title="The Story Behind MEHKAM LUXE" image={images.hero} />
-      <section className="jaali py-28">
-        <div className="mx-auto max-w-3xl px-6 text-center">
-          <SectionTitle eyebrow="Our Story" title="Fragrance as an Emotion" />
-          <div className="space-y-6 font-display text-2xl leading-relaxed text-royal/90">
+      <PageHero eyebrow="About Us" title="The story behind MEHKAM LUXE." image={images.hero} />
+
+      <section className="py-28">
+        <div className="mx-auto grid max-w-7xl gap-12 px-6 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <p className="eyebrow mb-5">Our Story</p>
+            <h2 className="text-4xl font-light text-royal md:text-5xl">Fragrance as an emotion.</h2>
+          </div>
+          <div className="space-y-6 text-lg font-light leading-relaxed text-royal/85 md:col-span-7 md:col-start-6">
             <p>
-              MEHKAM LUXE is a luxury fragrance experience brand dedicated to transforming
-              celebrations and special occasions through the art of fragrance.
+              MEHKAM LUXE is a luxury scent house dedicated to transforming spaces and special
+              occasions through the art of fragrance.
             </p>
             <p>
               We believe fragrance is more than an aroma. It is an emotion, an experience and a
               beautiful way to create lasting memories.
             </p>
             <p>
-              From grand weddings to intimate celebrations and corporate gatherings, our aim is to
-              bring elegance and a distinctive fragrance atmosphere to every occasion.
+              From hospitality and corporate spaces to grand weddings and intimate celebrations, our
+              aim is to bring elegance and a distinctive atmosphere to every setting.
             </p>
           </div>
         </div>
       </section>
-      <section className="py-28">
-        <div className="mx-auto grid max-w-6xl gap-8 px-6 md:grid-cols-3">
-          {[
-            [
-              "Our Vision",
-              "To make fragrance an essential part of extraordinary celebrations and memorable spaces.",
-            ],
-            [
-              "Our Mission",
-              "To bring together premium fragrances, modern diffusion solutions and personalised experiences.",
-            ],
-            [
-              "Our Philosophy",
-              "Every occasion has its own identity. We believe its fragrance should be just as special.",
-            ],
-          ].map(([t, d]) => (
-            <div
-              key={t}
-              className="arch border border-gold/50 bg-card px-8 pb-12 pt-20 text-center"
-            >
-              <h3 className="text-3xl text-royal">{t}</h3>
-              <p className="mt-4 text-muted-foreground">{d}</p>
+
+      <section className="bg-ivory py-24">
+        <div className="mx-auto grid max-w-7xl gap-px bg-border px-0 md:grid-cols-3">
+          {values.map(([t, d], i) => (
+            <div key={t} className="bg-ivory p-10 md:p-12">
+              <p className="font-display text-lg text-gold">0{i + 1}</p>
+              <h3 className="mt-6 text-3xl text-royal">{t}</h3>
+              <p className="mt-4 leading-relaxed text-muted-foreground">{d}</p>
             </div>
           ))}
         </div>
       </section>
+
       <section className="grid md:grid-cols-2">
-        <img
-          src={images.festival}
-          alt="Festive celebration"
-          loading="lazy"
-          className="h-96 w-full object-cover md:h-[32rem]"
-        />
-        <div className="flex flex-col items-start justify-center bg-ivory p-12 md:p-20">
-          <p className="eyebrow mb-4">Begin Your Story</p>
-          <h2 className="text-4xl text-royal md:text-5xl">
-            An atmosphere your guests will remember.
-          </h2>
-          <Link to="/contact" className="btn-royal mt-8">
-            Enquire Now
+        <div className="relative min-h-[22rem] overflow-hidden md:min-h-[30rem]">
+          <img
+            src={images.homeHero}
+            alt="Floral mandap in front of a palace at dusk"
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover object-left"
+          />
+        </div>
+        <div className="flex flex-col items-start justify-center bg-espresso px-6 py-20 text-cream md:px-16 lg:px-24">
+          <p className="eyebrow mb-5">What We Offer</p>
+          <h2 className="text-4xl font-light md:text-5xl">An atmosphere people remember.</h2>
+          <p className="mt-6 max-w-md leading-relaxed text-cream/70">
+            Signature scent creation, event scenting, ambient scenting for spaces, and the diffusion
+            and care that keeps it all consistent.
+          </p>
+          <Link to="/services" className="link-arrow mt-10 text-cream">
+            Explore Our Services <ArrowRight className="size-3.5" strokeWidth={1.4} />
           </Link>
         </div>
       </section>

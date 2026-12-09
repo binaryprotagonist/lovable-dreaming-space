@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { Menu, X, MessageCircle, Instagram, Mail, Phone } from "lucide-react";
-import { CONTACT, whatsappLink } from "@/lib/site-data";
+import { Menu, X, MessageCircle, Instagram, Mail, Phone, ArrowRight } from "lucide-react";
+import { CONTACT, services, whatsappLink } from "@/lib/site-data";
 
 // Site map (used by the header and footer)
 const nav = [
@@ -13,27 +13,22 @@ const nav = [
   { to: "/contact", label: "Contact Us" },
 ] as const;
 
-const headerNav = nav;
-
-export function Logo({ center = false }: { center?: boolean }) {
+export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <Link
-      to="/"
-      className={`flex flex-col leading-none ${center ? "items-center text-center" : ""}`}
-    >
-      <span className="font-display text-2xl tracking-[0.25em] text-royal md:text-3xl">MEHKAM</span>
-      <span className="eyebrow mt-1 text-[0.6rem]">L U X E</span>
+    <Link to="/" className="flex flex-col leading-none" aria-label="MEHKAM LUXE home">
+      <span
+        className={`font-display text-[1.6rem] font-normal tracking-[0.32em] md:text-[1.85rem] ${light ? "text-cream" : "text-royal"}`}
+      >
+        MEHKAM
+      </span>
+      <span className="mt-1.5 text-[0.55rem] tracking-[0.62em] text-gold">LUXE</span>
     </Link>
   );
 }
 
 const navLinkClass =
-  "relative whitespace-nowrap py-1 text-[0.7rem] uppercase tracking-[0.16em] text-foreground/80 transition-colors hover:text-gold " +
+  "relative whitespace-nowrap py-1 text-[0.68rem] uppercase tracking-[0.2em] text-foreground/75 transition-colors hover:text-foreground " +
   "after:absolute after:left-0 after:-bottom-0.5 after:h-px after:w-0 after:bg-gold after:transition-all after:duration-500 hover:after:w-full";
-
-function Diamond() {
-  return <span className="inline-block size-1.5 rotate-45 bg-gold" aria-hidden />;
-}
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -61,22 +56,18 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-gold/40 bg-cream/95 shadow-[0_10px_30px_-20px_rgba(85,58,45,0.35)] backdrop-blur">
-        {/* Royal tagline strip: collapses once the visitor scrolls */}
+      <header
+        className={`sticky top-0 z-50 border-b bg-cream/95 backdrop-blur transition-shadow duration-500 ${scrolled ? "shadow-[0_12px_30px_-24px_rgba(30,26,23,0.45)]" : ""}`}
+      >
+        {/* Tagline strip: collapses once the visitor scrolls */}
         <div
           className={`grid transition-[grid-template-rows] duration-500 ${scrolled ? "grid-rows-[0fr]" : "grid-rows-[1fr]"}`}
         >
           <div className="overflow-hidden">
-            <div className="jaali-dark border-b border-gold/30 text-cream">
-              <div className="mx-auto flex max-w-7xl items-center justify-center gap-4 px-6 py-2">
-                <span className="hidden h-px w-12 bg-gradient-to-r from-transparent to-gold sm:block" />
-                <Diamond />
-                <p className="font-display text-[0.8rem] italic uppercase tracking-[0.4em] text-gold-soft sm:text-sm">
-                  The Royal Art of Fragrance
-                </p>
-                <Diamond />
-                <span className="hidden h-px w-12 bg-gradient-to-l from-transparent to-gold sm:block" />
-              </div>
+            <div className="bg-espresso text-cream">
+              <p className="mx-auto max-w-7xl px-6 py-2 text-center font-display text-[0.8rem] italic tracking-[0.32em] text-gold-soft">
+                The Royal Art of Fragrance
+              </p>
             </div>
           </div>
         </div>
@@ -84,27 +75,25 @@ export function Header() {
         <div
           className={`mx-auto flex max-w-7xl items-center justify-between gap-8 px-6 transition-all duration-500 ${scrolled ? "py-3" : "py-5"}`}
         >
-          {/* Logo on the left */}
           <Logo />
 
-          {/* Desktop: all links + CTA in a single line on the right */}
           <nav
-            className="hidden items-center gap-5 whitespace-nowrap xl:flex 2xl:gap-7"
+            className="hidden items-center gap-6 whitespace-nowrap xl:flex 2xl:gap-8"
             aria-label="Primary"
           >
-            {headerNav.map((n) => (
+            {nav.map((n) => (
               <Link
                 key={n.to}
                 to={n.to}
                 activeOptions={{ exact: n.to === "/" }}
                 className={navLinkClass}
-                activeProps={{ className: "text-gold after:w-full" }}
+                activeProps={{ className: "!text-foreground after:w-full" }}
               >
                 {n.label}
               </Link>
             ))}
-            <Link to="/contact" className="btn-royal ml-1 whitespace-nowrap !px-5 !py-3">
-              Enquire Now
+            <Link to="/contact" className="btn-royal ml-2 !px-5 !py-3">
+              Book a Consultation
             </Link>
           </nav>
 
@@ -113,12 +102,9 @@ export function Header() {
             onClick={() => setOpen(true)}
             aria-label="Open menu"
           >
-            <Menu />
+            <Menu strokeWidth={1.4} />
           </button>
         </div>
-
-        {/* Gold hairline accent */}
-        <div className="h-px w-full bg-gradient-to-r from-transparent via-gold/60 to-transparent" />
       </header>
 
       {/* Mobile menu lives outside <header>: the header's backdrop-blur would otherwise
@@ -128,36 +114,37 @@ export function Header() {
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className="fixed inset-0 z-[60] overflow-y-auto jaali-dark pb-12 text-cream animate-in fade-in"
+          className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-espresso px-6 pb-12 text-cream animate-in fade-in"
         >
-          <div className="flex justify-end p-6">
+          <div className="flex items-center justify-between py-6">
+            <Logo light />
             <button onClick={() => setOpen(false)} aria-label="Close menu">
-              <X />
+              <X strokeWidth={1.4} />
             </button>
           </div>
-          <div className="flex flex-col items-center gap-3 pt-2">
-            <p className="font-display text-sm italic uppercase tracking-[0.4em] text-gold-soft">
-              The Royal Art of Fragrance
-            </p>
-            <div className="gold-rule">
-              <Diamond />
-            </div>
-          </div>
-          <nav className="flex flex-col items-center gap-5 pt-8">
-            {headerNav.map((n) => (
+          <nav className="mt-10 flex flex-col">
+            {nav.map((n) => (
               <Link
                 key={n.to}
                 to={n.to}
                 onClick={() => setOpen(false)}
-                className="font-display text-3xl hover:text-gold"
+                className="flex items-center justify-between border-b border-cream/10 py-4 font-display text-3xl font-light hover:text-gold-soft"
               >
                 {n.label}
+                <ArrowRight className="size-4 text-gold" strokeWidth={1.2} />
               </Link>
             ))}
-            <Link to="/contact" onClick={() => setOpen(false)} className="btn-gold-outline mt-6">
-              Enquire Now
-            </Link>
           </nav>
+          <Link
+            to="/contact"
+            onClick={() => setOpen(false)}
+            className="btn-gold-outline mt-10 self-start"
+          >
+            Book a Consultation
+          </Link>
+          <p className="mt-auto pt-12 font-display text-sm italic tracking-[0.3em] text-gold-soft">
+            The Royal Art of Fragrance
+          </p>
         </div>
       )}
     </>
@@ -166,37 +153,47 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="jaali-dark text-cream">
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-4">
-        <div className="md:col-span-2">
-          <p className="font-display text-3xl tracking-[0.25em]">
-            MEHKAM <span className="text-gold">LUXE</span>
-          </p>
-          <p className="mt-4 max-w-sm font-display text-xl italic text-ivory/80">
+    <footer className="bg-espresso text-cream">
+      <div className="mx-auto grid max-w-7xl gap-12 px-6 pt-20 pb-14 md:grid-cols-12">
+        <div className="md:col-span-4">
+          <Logo light />
+          <p className="mt-6 max-w-xs font-display text-xl font-light italic leading-snug text-cream/75">
             Where Royal Traditions Meet the Art of Fragrance.
           </p>
         </div>
-        <div>
-          <p className="eyebrow mb-4">Explore</p>
-          <ul className="space-y-2 text-sm text-ivory/80">
+        <div className="md:col-span-3">
+          <p className="eyebrow mb-5">Services</p>
+          <ul className="space-y-3 text-sm text-cream/70">
+            {services.map((s) => (
+              <li key={s.id}>
+                <Link to="/services" hash={s.id} className="hover:text-cream">
+                  {s.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="md:col-span-2">
+          <p className="eyebrow mb-5">Explore</p>
+          <ul className="space-y-3 text-sm text-cream/70">
             {nav.slice(1).map((n) => (
               <li key={n.to}>
-                <Link to={n.to} className="hover:text-gold">
+                <Link to={n.to} className="hover:text-cream">
                   {n.label}
                 </Link>
               </li>
             ))}
           </ul>
         </div>
-        <div>
-          <p className="eyebrow mb-4">Connect</p>
-          <ul className="space-y-3 text-sm text-ivory/80">
-            <li className="flex gap-2">
-              <Phone className="size-4 text-gold" />
+        <div className="md:col-span-3">
+          <p className="eyebrow mb-5">Contact</p>
+          <ul className="space-y-3 text-sm text-cream/70">
+            <li className="flex items-center gap-3">
+              <Phone className="size-4 text-gold" strokeWidth={1.4} />
               {CONTACT.phone}
             </li>
-            <li className="flex gap-2">
-              <Mail className="size-4 text-gold" />
+            <li className="flex items-center gap-3">
+              <Mail className="size-4 text-gold" strokeWidth={1.4} />
               {CONTACT.email}
             </li>
             <li>
@@ -204,17 +201,18 @@ export function Footer() {
                 href={CONTACT.instagram}
                 target="_blank"
                 rel="noreferrer"
-                className="flex gap-2 hover:text-gold"
+                className="flex items-center gap-3 hover:text-cream"
               >
-                <Instagram className="size-4 text-gold" />
+                <Instagram className="size-4 text-gold" strokeWidth={1.4} />
                 Instagram
               </a>
             </li>
           </ul>
         </div>
       </div>
-      <div className="border-t border-gold/20 py-6 text-center text-xs tracking-widest text-ivory/50">
-        © {new Date().getFullYear()} MEHKAM LUXE
+      <div className="mx-auto flex max-w-7xl flex-col justify-between gap-2 border-t border-cream/10 px-6 py-6 text-[0.65rem] uppercase tracking-[0.24em] text-cream/45 sm:flex-row">
+        <span>© {new Date().getFullYear()} MEHKAM LUXE</span>
+        <span>Signature scent · Ambient scenting · Event fragrance</span>
       </div>
     </footer>
   );
@@ -227,50 +225,38 @@ export function WhatsAppFloat() {
       target="_blank"
       rel="noreferrer"
       aria-label="Chat on WhatsApp"
-      className="fixed bottom-6 right-6 z-40 grid size-14 place-items-center rounded-full bg-royal text-cream shadow-lg transition hover:bg-gold hover:text-charcoal"
+      className="fixed bottom-6 right-6 z-40 grid size-13 place-items-center rounded-full bg-royal text-cream shadow-lg transition hover:bg-espresso"
     >
-      <MessageCircle />
+      <MessageCircle className="size-5" strokeWidth={1.5} />
     </a>
   );
 }
 
-export function Ornament() {
-  return (
-    <div className="gold-rule justify-center">
-      <svg
-        width="22"
-        height="22"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1"
-      >
-        <path d="M12 2c3 4 3 8 0 10-3-2-3-6 0-10Zm0 20c-3-4-3-8 0-10 3 2 3 6 0 10ZM2 12c4-3 8-3 10 0-2 3-6 3-10 0Zm20 0c-4 3-8 3-10 0 2-3 6-3 10 0Z" />
-      </svg>
-    </div>
-  );
-}
-
+/** Section heading: eyebrow, serif title and an optional lead paragraph. */
 export function SectionTitle({
   eyebrow,
   title,
   children,
   light,
+  align = "center",
 }: {
   eyebrow?: string;
   title: string;
   children?: ReactNode;
   light?: boolean;
+  align?: "center" | "left";
 }) {
+  const centered = align === "center";
   return (
-    <div className="mx-auto mb-14 max-w-2xl text-center">
-      {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
-      <h2 className={`text-4xl md:text-5xl ${light ? "text-cream" : "text-royal"}`}>{title}</h2>
-      <div className="mt-5">
-        <Ornament />
-      </div>
+    <div className={`mb-14 max-w-2xl ${centered ? "mx-auto text-center" : ""}`}>
+      {eyebrow && <p className="eyebrow mb-5">{eyebrow}</p>}
+      <h2
+        className={`text-4xl font-light md:text-[3.25rem] ${light ? "text-cream" : "text-royal"}`}
+      >
+        {title}
+      </h2>
       {children && (
-        <p className={`mt-5 leading-relaxed ${light ? "text-ivory/80" : "text-muted-foreground"}`}>
+        <p className={`mt-6 leading-relaxed ${light ? "text-cream/70" : "text-muted-foreground"}`}>
           {children}
         </p>
       )}
@@ -278,6 +264,7 @@ export function SectionTitle({
   );
 }
 
+/** Inner-page banner: photo with a dark overlay and left-aligned title. */
 export function PageHero({
   eyebrow,
   title,
@@ -290,32 +277,35 @@ export function PageHero({
   image: string;
 }) {
   return (
-    <section className="relative flex min-h-[60vh] items-end overflow-hidden">
-      <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" />
+    <section className="relative flex min-h-[52vh] items-end overflow-hidden bg-espresso">
+      <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-80" />
       <div className="absolute inset-0 hero-overlay" />
       <div className="relative mx-auto w-full max-w-7xl px-6 pb-16 text-cream animate-rise">
-        <p className="eyebrow mb-4">{eyebrow}</p>
-        <h1 className="max-w-3xl text-5xl leading-tight md:text-7xl">{title}</h1>
-        {subtitle && <p className="mt-5 max-w-xl text-ivory/85">{subtitle}</p>}
+        <p className="eyebrow mb-5 !text-gold-soft">{eyebrow}</p>
+        <h1 className="max-w-3xl text-4xl font-light leading-[1.08] md:text-6xl">{title}</h1>
+        {subtitle && <p className="mt-6 max-w-xl text-cream/75">{subtitle}</p>}
       </div>
     </section>
   );
 }
 
+/** Closing call to action used at the bottom of most pages. */
 export function FinalCta({
-  title = "Let Every Celebration Leave a Lasting Impression.",
-  cta = "Let's Connect",
+  title = "Let every space and celebration leave a lasting impression.",
+  cta = "Book a Consultation",
 }: {
   title?: string;
   cta?: string;
 }) {
   return (
-    <section className="jaali-dark py-24 text-center text-cream">
-      <div className="mx-auto max-w-3xl px-6">
-        <Ornament />
-        <h2 className="mt-6 text-4xl md:text-6xl">{title}</h2>
-        <Link to="/contact" className="btn-gold-outline mt-10">
-          {cta}
+    <section className="bg-ivory py-24">
+      <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-10 px-6 md:flex-row md:items-end">
+        <div className="max-w-2xl">
+          <p className="eyebrow mb-5">Begin your scent experience</p>
+          <h2 className="text-4xl font-light text-royal md:text-5xl">{title}</h2>
+        </div>
+        <Link to="/contact" className="btn-royal shrink-0">
+          {cta} <ArrowRight className="size-4" strokeWidth={1.4} />
         </Link>
       </div>
     </section>

@@ -27,18 +27,18 @@ function Gallery() {
     <>
       <PageHero
         eyebrow="Gallery"
-        title="Moments in Fragrance."
+        title="Moments in fragrance."
         subtitle="Creating unforgettable celebrations through the art of fragrance."
         image={images.hero}
       />
-      <section className="jaali py-24">
+      <section className="py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="mb-12 flex flex-wrap justify-center gap-3">
+          <div className="mb-14 flex flex-wrap justify-center gap-x-8 gap-y-3">
             {galleryCategories.map((c) => (
               <button
                 key={c}
                 onClick={() => setActive(c)}
-                className={`border px-5 py-2 text-[0.7rem] uppercase tracking-[0.2em] transition ${active === c ? "border-royal bg-royal text-cream" : "border-gold/50 text-royal hover:bg-gold hover:text-charcoal"}`}
+                className={`border-b pb-1.5 text-[0.68rem] uppercase tracking-[0.22em] transition ${active === c ? "border-gold text-royal" : "border-transparent text-royal/55 hover:text-royal"}`}
               >
                 {c}
               </button>
@@ -46,18 +46,18 @@ function Gallery() {
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((g) => (
-              <figure key={g.caption} className="group card-lift overflow-hidden bg-card">
+              <figure key={g.caption} className="group">
                 <div className="aspect-[4/3] overflow-hidden">
                   <img
                     src={g.src}
                     alt={g.caption}
                     loading="lazy"
-                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                    className="img-zoom h-full w-full object-cover group-hover:scale-105"
                   />
                 </div>
-                <figcaption className="p-5">
+                <figcaption className="pt-5">
                   <p className="eyebrow">{g.cat}</p>
-                  <p className="mt-2 font-display text-xl text-royal">{g.caption}</p>
+                  <p className="mt-2 font-display text-2xl text-royal">{g.caption}</p>
                 </figcaption>
               </figure>
             ))}

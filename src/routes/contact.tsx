@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Mail, Phone, Instagram, MessageCircle } from "lucide-react";
 import { PageHero } from "@/components/site";
-import { CONTACT, images, services, whatsappLink } from "@/lib/site-data";
+import { CONTACT, images, services, occasions, whatsappLink } from "@/lib/site-data";
 
 export const Route = createFileRoute("/contact")({
   validateSearch: (search: Record<string, unknown>): { service?: string } => {
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/contact")({
 });
 
 const field =
-  "w-full border border-gold/50 bg-cream px-4 py-3 text-sm outline-none transition focus:border-royal";
+  "w-full border-0 border-b border-royal/25 bg-transparent px-0 py-3 text-sm outline-none transition placeholder:text-muted-foreground focus:border-gold";
 
 function Contact() {
   const { service } = Route.useSearch();
@@ -48,7 +48,7 @@ function Contact() {
       "Hello MEHKAM LUXE, I'd like to enquire about a fragrance experience.",
       `Name: ${form.name}`,
       `Phone: ${form.phone}`,
-      form.event && `Occasion: ${form.event}`,
+      form.event && `Interested in: ${form.event}`,
       form.date && `Event date: ${form.date}`,
       form.message && `Details: ${form.message}`,
     ].filter(Boolean);
@@ -59,15 +59,15 @@ function Contact() {
     <>
       <PageHero
         eyebrow="Contact Us"
-        title="Let's Create Your Fragrance Experience."
-        subtitle="Tell us about your celebration and we will be in touch."
+        title="Let's create your fragrance experience."
+        subtitle="Tell us about your space or celebration and we will be in touch."
         image={images.hero}
       />
-      <section className="jaali py-24">
+      <section className="py-24">
         <div className="mx-auto grid max-w-6xl gap-14 px-6 md:grid-cols-5">
           <div className="md:col-span-3">
             <p className="eyebrow mb-3">Enquiry</p>
-            <h2 className="text-4xl text-royal">Request a Consultation</h2>
+            <h2 className="text-4xl font-light text-royal">Request a consultation</h2>
             <form onSubmit={submit} className="mt-8 grid gap-5 sm:grid-cols-2">
               <input
                 required
@@ -85,20 +85,29 @@ function Contact() {
                 className={field}
               />
               <select value={form.event} onChange={set("event")} className={field}>
-                <option value="">Type of occasion</option>
-                {services.map((s) => (
-                  <option key={s.id} value={s.title}>
-                    {s.title}
-                  </option>
-                ))}
-                {service && !services.some((s) => s.title === service) && (
+                <option value="">Service or occasion</option>
+                <optgroup label="Services">
+                  {services.map((s) => (
+                    <option key={s.id} value={s.title}>
+                      {s.title}
+                    </option>
+                  ))}
+                </optgroup>
+                <optgroup label="Occasions">
+                  {occasions.map((o) => (
+                    <option key={o.id} value={o.title}>
+                      {o.title}
+                    </option>
+                  ))}
+                </optgroup>
+                {service && ![...services, ...occasions].some((s) => s.title === service) && (
                   <option value={service}>{service}</option>
                 )}
               </select>
               <input type="date" value={form.date} onChange={set("date")} className={field} />
               <textarea
                 rows={5}
-                placeholder="Tell us about your venue and celebration"
+                placeholder="Tell us about your space, venue or celebration"
                 value={form.message}
                 onChange={set("message")}
                 className={`${field} sm:col-span-2`}
@@ -108,9 +117,9 @@ function Contact() {
               </button>
             </form>
           </div>
-          <aside className="md:col-span-2">
+          <aside className="bg-ivory p-10 md:col-span-2">
             <p className="eyebrow mb-3">Connect</p>
-            <h2 className="text-4xl text-royal">Get in Touch</h2>
+            <h2 className="text-4xl font-light text-royal">Get in touch</h2>
             <ul className="mt-8 space-y-5 text-muted-foreground">
               <li className="flex items-center gap-3">
                 <Phone className="size-5 text-gold" />
