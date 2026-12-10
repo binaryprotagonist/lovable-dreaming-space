@@ -23,7 +23,7 @@ export function Logo({ className = "h-[3.75rem]" }: { className?: string }) {
 }
 
 const navLinkClass =
-  "relative whitespace-nowrap py-1 font-display text-[0.74rem] font-medium uppercase tracking-[0.16em] text-royal/75 transition-colors hover:text-royal " +
+  "relative whitespace-nowrap py-1 font-display text-[0.76rem] font-bold uppercase tracking-[0.14em] text-royal/80 transition-colors hover:text-royal " +
   "after:absolute after:left-0 after:-bottom-0.5 after:h-px after:w-0 after:bg-gold after:transition-all after:duration-500 hover:after:w-full";
 
 export function Header() {
@@ -104,7 +104,7 @@ export function Header() {
                 key={n.to}
                 to={n.to}
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-between border-b py-5 font-display text-xl text-royal hover:text-gold"
+                className="flex items-center justify-between border-b py-5 font-display text-xl font-semibold text-royal hover:text-gold"
               >
                 {n.label}
                 <ArrowRight className="size-4 text-gold" strokeWidth={1.2} />

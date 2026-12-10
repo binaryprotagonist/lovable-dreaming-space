@@ -48,7 +48,7 @@ function About() {
             <p className="eyebrow mb-5">Our Story</p>
             <h2 className="text-3xl md:text-[2.6rem]">Fragrance as an emotion.</h2>
           </div>
-          <div className="space-y-6 font-accent text-2xl leading-snug text-royal/90 md:col-span-7 md:col-start-6">
+          <div className="space-y-6 font-accent text-2xl font-medium leading-snug text-royal/90 md:col-span-7 md:col-start-6">
             <p>
               MEHKAM LUXE is a luxury scent house dedicated to transforming spaces and special
               occasions through the art of fragrance.

@@ -7,6 +7,13 @@ import privateImg from "@/assets/private.jpg";
 
 export const images = { hero, homeHero, wedding, corporate, festival, private: privateImg };
 
+/**
+ * Home hero video. Leave as null to show the hero photo.
+ * To use a video: put the file in /public (e.g. public/hero.mp4) and set this to "/hero.mp4".
+ * Use only footage you own or have a licence for.
+ */
+export const HERO_VIDEO: string | null = null;
+
 // Replace with the real business number (country code, no +).
 export const WHATSAPP_NUMBER = "910000000000";
 export const CONTACT = {

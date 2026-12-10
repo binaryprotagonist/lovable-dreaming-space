@@ -62,7 +62,7 @@ function Services() {
               <h2 className="mt-6 text-3xl md:text-4xl">{s.title}</h2>
             </div>
             <div className="md:col-span-6 md:col-start-7 md:pt-4">
-              <p className="font-accent text-2xl leading-snug text-royal">{s.short}</p>
+              <p className="font-accent text-2xl font-medium leading-snug text-royal">{s.short}</p>
               <p className="mt-5 leading-relaxed text-muted-foreground">{s.text}</p>
               <ul className="mt-8 border-t">
                 {s.points.map((p) => (

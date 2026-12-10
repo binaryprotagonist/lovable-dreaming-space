@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SectionTitle, FinalCta } from "@/components/site";
-import { images, services, occasions, spaces } from "@/lib/site-data";
+import { images, services, occasions, spaces, HERO_VIDEO } from "@/lib/site-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -47,43 +47,54 @@ const steps = [
 function Home() {
   return (
     <>
-      {/* Hero: text on a soft smoke wash beside a clear photo (no dark overlay) */}
-      <section className="grid smoke-wash lg:min-h-[calc(100vh-5rem)] lg:grid-cols-[1.05fr_1fr]">
-        <div className="flex items-center px-6 py-16 md:py-20 lg:pl-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] lg:pr-14">
-          <div className="animate-rise">
-            <p className="eyebrow mb-6">Luxury Scent House · India</p>
-            <h1 className="text-[2.3rem] leading-[1.12] sm:text-5xl xl:text-[3.6rem]">
-              Fragrance that celebrates{" "}
-              <em className="font-accent text-[1.15em] font-medium normal-case text-mauve">
-                every moment.
-              </em>
-            </h1>
-            <div className="rose-rule mt-7">◆</div>
-            <p className="mt-7 max-w-lg leading-relaxed text-muted-foreground">
-              Signature scent creation, ambient scenting and fragrance experiences for weddings,
-              events and spaces, designed and managed by MEHKAM LUXE.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Link to="/services" className="btn-royal">
-                Explore Our Services
-              </Link>
-              <Link to="/contact" className="btn-gold-outline text-royal">
-                Book a Consultation
-              </Link>
-            </div>
-            <ul className="mt-14 flex max-w-xl flex-wrap gap-x-5 gap-y-2 border-t pt-6 font-display text-[0.66rem] tracking-[0.2em] text-royal/60">
-              {spaces.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-        <div className="relative min-h-[22rem] lg:min-h-0">
+      {/* Hero: full-width media (video when HERO_VIDEO is set, otherwise the photo) at full
+          opacity; a soft wine gradient sits only behind the text on the left. */}
+      <section className="relative flex min-h-[calc(100vh-5rem)] items-center overflow-hidden bg-espresso">
+        {HERO_VIDEO ? (
+          <video
+            className="absolute inset-0 h-full w-full object-cover"
+            src={HERO_VIDEO}
+            poster={images.hero}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden
+          />
+        ) : (
           <img
             src={images.hero}
             alt="Palace courtyard and colonnade at dusk"
             className="absolute inset-0 h-full w-full object-cover"
           />
+        )}
+        <div className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-espresso/70 via-espresso/30 to-transparent md:w-3/4" />
+        <div className="relative mx-auto w-full max-w-7xl px-6 py-24 text-cream animate-rise [text-shadow:0_2px_18px_rgb(30_10_20/45%)]">
+          <p className="eyebrow mb-6 !text-gold-soft">Luxury Scent House · India</p>
+          <h1 className="max-w-3xl text-[2.4rem] leading-[1.1] !text-cream sm:text-5xl lg:text-[4rem]">
+            Fragrance that celebrates{" "}
+            <em className="font-accent text-[1.12em] font-semibold normal-case text-gold-soft">
+              every moment.
+            </em>
+          </h1>
+          <p className="mt-7 max-w-lg text-lg leading-relaxed text-cream/90">
+            Signature scent creation, ambient scenting and fragrance experiences for weddings,
+            events and spaces, designed and managed by MEHKAM LUXE.
+          </p>
+          <div className="mt-10 flex flex-wrap gap-4 [text-shadow:none]">
+            <Link to="/services" className="btn-royal">
+              Explore Our Services
+            </Link>
+            <Link to="/contact" className="btn-gold-outline text-cream">
+              Book a Consultation
+            </Link>
+          </div>
+          <ul className="mt-16 flex max-w-3xl flex-wrap gap-x-6 gap-y-2 border-t border-cream/25 pt-6 font-display text-[0.7rem] font-semibold tracking-[0.2em] text-cream/85">
+            {spaces.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
         </div>
       </section>
 
