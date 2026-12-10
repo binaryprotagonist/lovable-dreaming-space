@@ -6,7 +6,7 @@ import { images, services, occasions, spaces } from "@/lib/site-data";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "MEHKAM LUXE — Signature Scent, Ambient Scenting & Event Fragrance" },
+      { title: "MEHKAM LUXE — Fragrance That Celebrates Moments" },
       {
         name: "description",
         content:
@@ -47,37 +47,43 @@ const steps = [
 function Home() {
   return (
     <>
-      {/* Hero: editorial, left-aligned, naming the spaces we scent */}
-      <section className="relative flex min-h-[86vh] items-center overflow-hidden bg-espresso">
-        <img
-          src={images.hero}
-          alt="Palace courtyard and colonnade at dusk"
-          className="absolute inset-0 h-full w-full object-cover opacity-90"
-        />
-        <div className="absolute inset-0 hero-overlay" />
-        <div className="relative mx-auto w-full max-w-7xl px-6 py-24 text-cream animate-rise">
-          <p className="eyebrow mb-6 !text-gold-soft">Luxury Scent House · India</p>
-          <h1 className="max-w-3xl text-[2.6rem] font-light leading-[1.05] sm:text-6xl lg:text-7xl">
-            Scent, crafted for the spaces and moments you{" "}
-            <em className="font-accent text-gold-soft">create.</em>
-          </h1>
-          <p className="mt-7 max-w-lg leading-relaxed text-cream/75">
-            Signature scent creation, ambient scenting and fragrance experiences, designed and
-            managed by MEHKAM LUXE.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <Link to="/services" className="btn-gold-outline">
-              Explore Our Services
-            </Link>
-            <Link to="/contact" className="btn-royal !border-cream !bg-cream !text-espresso">
-              Book a Consultation
-            </Link>
+      {/* Hero: text on a soft smoke wash beside a clear photo (no dark overlay) */}
+      <section className="grid smoke-wash lg:min-h-[calc(100vh-5rem)] lg:grid-cols-[1.05fr_1fr]">
+        <div className="flex items-center px-6 py-16 md:py-20 lg:pl-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] lg:pr-14">
+          <div className="animate-rise">
+            <p className="eyebrow mb-6">Luxury Scent House · India</p>
+            <h1 className="text-[2.3rem] leading-[1.12] sm:text-5xl xl:text-[3.6rem]">
+              Fragrance that celebrates{" "}
+              <em className="font-accent text-[1.15em] font-medium normal-case text-mauve">
+                every moment.
+              </em>
+            </h1>
+            <div className="rose-rule mt-7">◆</div>
+            <p className="mt-7 max-w-lg leading-relaxed text-muted-foreground">
+              Signature scent creation, ambient scenting and fragrance experiences for weddings,
+              events and spaces, designed and managed by MEHKAM LUXE.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <Link to="/services" className="btn-royal">
+                Explore Our Services
+              </Link>
+              <Link to="/contact" className="btn-gold-outline text-royal">
+                Book a Consultation
+              </Link>
+            </div>
+            <ul className="mt-14 flex max-w-xl flex-wrap gap-x-5 gap-y-2 border-t pt-6 font-display text-[0.66rem] tracking-[0.2em] text-royal/60">
+              {spaces.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
           </div>
-          <ul className="mt-16 flex max-w-3xl flex-wrap gap-x-6 gap-y-2 border-t border-cream/15 pt-6 text-[0.68rem] uppercase tracking-[0.26em] text-cream/60">
-            {spaces.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ul>
+        </div>
+        <div className="relative min-h-[22rem] lg:min-h-0">
+          <img
+            src={images.hero}
+            alt="Palace courtyard and colonnade at dusk"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
         </div>
       </section>
 
@@ -87,9 +93,7 @@ function Home() {
           <div className="grid gap-12 md:grid-cols-12">
             <div className="md:col-span-4">
               <p className="eyebrow mb-5">What We Do</p>
-              <h2 className="text-4xl font-light text-royal md:text-5xl">
-                Four ways we bring fragrance to life.
-              </h2>
+              <h2 className="text-3xl md:text-[2.6rem]">Four ways we bring fragrance to life.</h2>
               <p className="mt-6 max-w-sm leading-relaxed text-muted-foreground">
                 From a signature scent for your brand to a fully scented celebration, every service
                 is planned, installed and looked after by our team.
@@ -103,8 +107,8 @@ function Home() {
                     hash={s.id}
                     className="group grid grid-cols-[3rem_1fr_auto] items-start gap-4 py-8 sm:grid-cols-[4rem_1fr_1fr_auto] sm:gap-8"
                   >
-                    <span className="pt-2 font-display text-lg text-gold">0{i + 1}</span>
-                    <h3 className="text-2xl text-royal transition-colors group-hover:text-gold md:text-3xl">
+                    <span className="pt-1.5 font-display text-lg text-mauve">0{i + 1}</span>
+                    <h3 className="text-xl transition-colors group-hover:text-gold md:text-2xl">
                       {s.title}
                     </h3>
                     <p className="col-span-3 col-start-2 text-sm leading-relaxed text-muted-foreground sm:col-span-1 sm:col-start-auto sm:pt-1.5">
@@ -123,7 +127,7 @@ function Home() {
       </section>
 
       {/* Philosophy split */}
-      <section className="grid bg-ivory md:grid-cols-2">
+      <section className="grid bg-blush md:grid-cols-2">
         <div className="relative min-h-[22rem] overflow-hidden md:min-h-[34rem]">
           <img
             src={images.homeHero}
@@ -134,7 +138,7 @@ function Home() {
         </div>
         <div className="flex flex-col justify-center px-6 py-20 md:px-16 lg:px-24">
           <p className="eyebrow mb-5">The Essence of MEHKAM LUXE</p>
-          <h2 className="text-4xl font-light text-royal md:text-5xl">
+          <h2 className="text-3xl md:text-[2.6rem]">
             Fragrance is the detail guests remember longest.
           </h2>
           <p className="mt-6 max-w-md leading-relaxed text-muted-foreground">
@@ -154,8 +158,8 @@ function Home() {
           <div className="grid gap-px bg-border md:grid-cols-3">
             {pillars.map((p, i) => (
               <div key={p.title} className="bg-cream p-10">
-                <p className="font-display text-lg text-gold">0{i + 1}</p>
-                <h3 className="mt-6 text-3xl text-royal">{p.title}</h3>
+                <p className="font-display text-lg text-mauve">0{i + 1}</p>
+                <h3 className="mt-6 text-2xl">{p.title}</h3>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{p.text}</p>
               </div>
             ))}
@@ -169,30 +173,29 @@ function Home() {
       </section>
 
       {/* Occasions */}
-      <section className="bg-espresso py-28 text-cream">
+      <section className="bg-blush py-28">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-xl">
-              <p className="eyebrow mb-5">Event Scenting</p>
-              <h2 className="text-4xl font-light md:text-5xl">Occasions we scent</h2>
-            </div>
-            <Link to="/gallery" className="link-arrow self-start text-cream md:self-auto">
-              View Gallery <ArrowRight className="size-3.5" strokeWidth={1.4} />
-            </Link>
-          </div>
+          <SectionTitle eyebrow="Event Scenting" title="Occasions we scent" />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {occasions.map((o) => (
-              <Link key={o.id} to="/contact" search={{ service: o.title }} className="group block">
-                <div className="aspect-[3/4] overflow-hidden">
+              <Link
+                key={o.id}
+                to="/contact"
+                search={{ service: o.title }}
+                className="group block rounded-t-full bg-cream p-3 shadow-[0_20px_40px_-30px_rgba(107,39,55,0.5)]"
+              >
+                <div className="aspect-[3/4] overflow-hidden rounded-t-full">
                   <img
                     src={o.image}
                     alt={o.title}
                     loading="lazy"
-                    className="img-zoom h-full w-full object-cover opacity-90 group-hover:scale-105"
+                    className="img-zoom h-full w-full object-cover group-hover:scale-105"
                   />
                 </div>
-                <h3 className="mt-5 text-2xl">{o.title}</h3>
-                <p className="mt-1 text-sm text-cream/60">{o.text}</p>
+                <div className="px-3 pt-5 pb-4 text-center">
+                  <h3 className="text-xl">{o.title}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">{o.text}</p>
+                </div>
               </Link>
             ))}
           </div>
@@ -205,9 +208,9 @@ function Home() {
           <SectionTitle eyebrow="How It Works" title="From vision to atmosphere" />
           <ol className="grid gap-10 md:grid-cols-4">
             {steps.map(([t, d], i) => (
-              <li key={t} className="border-t border-royal/20 pt-6">
-                <p className="font-display text-4xl font-light text-gold">0{i + 1}</p>
-                <h3 className="mt-4 text-2xl text-royal">{t}</h3>
+              <li key={t} className="border-t pt-6">
+                <p className="font-display text-3xl text-mauve">0{i + 1}</p>
+                <h3 className="mt-4 text-xl">{t}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{d}</p>
               </li>
             ))}

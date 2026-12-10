@@ -54,7 +54,7 @@ export const services = [
   },
 ] as const;
 
-/** Occasions we scent. Used for the Home "Occasions" row, the Contact form and the Gallery. */
+/** Occasions we scent. Used on Home, Services and in the Contact form. */
 export const occasions = [
   {
     id: "weddings",
@@ -92,23 +92,3 @@ export const spaces = [
   "Corporate Events",
   "Private Celebrations",
 ] as const;
-
-export const galleryCategories = [
-  "All",
-  "Weddings",
-  "Corporate Events",
-  "Festivals",
-  "Private Celebrations",
-] as const;
-export const gallery: {
-  src: string;
-  cat: Exclude<(typeof galleryCategories)[number], "All">;
-  caption: string;
-}[] = [
-  { src: homeHero, cat: "Weddings", caption: "Floral mandap in a palace garden" },
-  { src: hero, cat: "Weddings", caption: "A palace courtyard prepared for the ceremony" },
-  { src: wedding, cat: "Weddings", caption: "Candlelit mandap aisle" },
-  { src: corporate, cat: "Corporate Events", caption: "Keynote and conference stage" },
-  { src: festival, cat: "Festivals", caption: "Festive celebrations under a canopy of lights" },
-  { src: privateImg, cat: "Private Celebrations", caption: "Birthday dessert table with florals" },
-];

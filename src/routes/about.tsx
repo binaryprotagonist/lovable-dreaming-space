@@ -46,9 +46,9 @@ function About() {
         <div className="mx-auto grid max-w-7xl gap-12 px-6 md:grid-cols-12">
           <div className="md:col-span-4">
             <p className="eyebrow mb-5">Our Story</p>
-            <h2 className="text-4xl font-light text-royal md:text-5xl">Fragrance as an emotion.</h2>
+            <h2 className="text-3xl md:text-[2.6rem]">Fragrance as an emotion.</h2>
           </div>
-          <div className="space-y-6 text-lg font-light leading-relaxed text-royal/85 md:col-span-7 md:col-start-6">
+          <div className="space-y-6 font-accent text-2xl leading-snug text-royal/90 md:col-span-7 md:col-start-6">
             <p>
               MEHKAM LUXE is a luxury scent house dedicated to transforming spaces and special
               occasions through the art of fragrance.
@@ -65,12 +65,12 @@ function About() {
         </div>
       </section>
 
-      <section className="bg-ivory py-24">
+      <section className="bg-blush py-24">
         <div className="mx-auto grid max-w-7xl gap-px bg-border px-0 md:grid-cols-3">
           {values.map(([t, d], i) => (
-            <div key={t} className="bg-ivory p-10 md:p-12">
-              <p className="font-display text-lg text-gold">0{i + 1}</p>
-              <h3 className="mt-6 text-3xl text-royal">{t}</h3>
+            <div key={t} className="bg-blush p-10 md:p-12">
+              <p className="font-display text-lg text-mauve">0{i + 1}</p>
+              <h3 className="mt-6 text-2xl">{t}</h3>
               <p className="mt-4 leading-relaxed text-muted-foreground">{d}</p>
             </div>
           ))}
@@ -86,14 +86,14 @@ function About() {
             className="absolute inset-0 h-full w-full object-cover object-left"
           />
         </div>
-        <div className="flex flex-col items-start justify-center bg-espresso px-6 py-20 text-cream md:px-16 lg:px-24">
+        <div className="flex flex-col items-start justify-center smoke-wash px-6 py-20 md:px-16 lg:px-24">
           <p className="eyebrow mb-5">What We Offer</p>
-          <h2 className="text-4xl font-light md:text-5xl">An atmosphere people remember.</h2>
-          <p className="mt-6 max-w-md leading-relaxed text-cream/70">
+          <h2 className="text-3xl md:text-[2.6rem]">An atmosphere people remember.</h2>
+          <p className="mt-6 max-w-md leading-relaxed text-muted-foreground">
             Signature scent creation, event scenting, ambient scenting for spaces, and the diffusion
             and care that keeps it all consistent.
           </p>
-          <Link to="/services" className="link-arrow mt-10 text-cream">
+          <Link to="/services" className="link-arrow mt-10 text-royal">
             Explore Our Services <ArrowRight className="size-3.5" strokeWidth={1.4} />
           </Link>
         </div>

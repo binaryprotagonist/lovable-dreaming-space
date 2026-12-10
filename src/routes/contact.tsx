@@ -67,7 +67,7 @@ function Contact() {
         <div className="mx-auto grid max-w-6xl gap-14 px-6 md:grid-cols-5">
           <div className="md:col-span-3">
             <p className="eyebrow mb-3">Enquiry</p>
-            <h2 className="text-4xl font-light text-royal">Request a consultation</h2>
+            <h2 className="text-3xl">Request a consultation</h2>
             <form onSubmit={submit} className="mt-8 grid gap-5 sm:grid-cols-2">
               <input
                 required
@@ -117,9 +117,9 @@ function Contact() {
               </button>
             </form>
           </div>
-          <aside className="bg-ivory p-10 md:col-span-2">
+          <aside className="rounded-sm bg-blush p-10 md:col-span-2">
             <p className="eyebrow mb-3">Connect</p>
-            <h2 className="text-4xl font-light text-royal">Get in touch</h2>
+            <h2 className="text-3xl">Get in touch</h2>
             <ul className="mt-8 space-y-5 text-muted-foreground">
               <li className="flex items-center gap-3">
                 <Phone className="size-5 text-gold" />

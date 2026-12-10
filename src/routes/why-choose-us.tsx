@@ -70,8 +70,8 @@ function WhyChooseUs() {
           <div className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
             {reasons.map((r) => (
               <div key={r.title} className="bg-cream p-10">
-                <r.icon className="size-6 text-gold" strokeWidth={1.1} />
-                <h3 className="mt-8 text-2xl text-royal md:text-3xl">{r.title}</h3>
+                <r.icon className="size-6 text-mauve" strokeWidth={1.1} />
+                <h3 className="mt-8 text-xl md:text-2xl">{r.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{r.text}</p>
               </div>
             ))}

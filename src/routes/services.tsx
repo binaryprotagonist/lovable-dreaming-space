@@ -40,8 +40,8 @@ function Services() {
       />
 
       {/* Quick index */}
-      <nav aria-label="Services" className="border-b bg-ivory">
-        <div className="mx-auto flex max-w-7xl flex-wrap gap-x-8 gap-y-3 px-6 py-5 text-[0.68rem] uppercase tracking-[0.22em] text-royal/70">
+      <nav aria-label="Services" className="border-y bg-blush">
+        <div className="mx-auto flex max-w-7xl flex-wrap gap-x-8 gap-y-3 px-6 py-5 font-display text-[0.68rem] tracking-[0.16em] text-royal/75">
           {services.map((s, i) => (
             <a key={s.id} href={`#${s.id}`} className="hover:text-gold">
               <span className="text-gold">0{i + 1}</span> {s.title}
@@ -58,11 +58,11 @@ function Services() {
             className="mx-auto grid max-w-7xl scroll-mt-28 gap-10 border-b px-6 py-20 last:border-b-0 md:grid-cols-12"
           >
             <div className="md:col-span-5">
-              <p className="font-display text-7xl font-light leading-none text-gold/70">0{i + 1}</p>
-              <h2 className="mt-6 text-4xl font-light text-royal md:text-5xl">{s.title}</h2>
+              <p className="font-display text-6xl leading-none text-mauve/70">0{i + 1}</p>
+              <h2 className="mt-6 text-3xl md:text-4xl">{s.title}</h2>
             </div>
             <div className="md:col-span-6 md:col-start-7 md:pt-4">
-              <p className="text-lg font-light leading-relaxed text-royal/90">{s.short}</p>
+              <p className="font-accent text-2xl leading-snug text-royal">{s.short}</p>
               <p className="mt-5 leading-relaxed text-muted-foreground">{s.text}</p>
               <ul className="mt-8 border-t">
                 {s.points.map((p) => (
@@ -85,7 +85,7 @@ function Services() {
       </section>
 
       {/* Occasions for event scenting */}
-      <section className="bg-ivory py-24">
+      <section className="bg-blush py-24">
         <div className="mx-auto max-w-7xl px-6">
           <SectionTitle eyebrow="Event Scenting" title="Occasions we scent" />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -94,9 +94,9 @@ function Services() {
                 key={o.id}
                 to="/contact"
                 search={{ service: o.title }}
-                className="group block bg-cream"
+                className="group block overflow-hidden rounded-t-full bg-cream"
               >
-                <div className="aspect-[4/3] overflow-hidden">
+                <div className="aspect-[4/5] overflow-hidden rounded-t-full">
                   <img
                     src={o.image}
                     alt={o.title}
@@ -105,7 +105,7 @@ function Services() {
                   />
                 </div>
                 <div className="p-6">
-                  <h3 className="text-2xl text-royal">{o.title}</h3>
+                  <h3 className="text-xl">{o.title}</h3>
                   <p className="mt-1 text-sm text-muted-foreground">{o.text}</p>
                 </div>
               </Link>
@@ -114,15 +114,15 @@ function Services() {
         </div>
       </section>
 
-      <section className="bg-espresso py-24 text-cream">
+      <section className="smoke-wash py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <SectionTitle eyebrow="Our Approach" title="From vision to atmosphere" light />
+          <SectionTitle eyebrow="Our Approach" title="From vision to atmosphere" />
           <ol className="grid gap-10 md:grid-cols-4">
             {steps.map(([t, d], i) => (
-              <li key={t} className="border-t border-cream/20 pt-6">
-                <p className="font-display text-4xl font-light text-gold-soft">0{i + 1}</p>
-                <h3 className="mt-4 text-2xl">{t}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-cream/65">{d}</p>
+              <li key={t} className="border-t pt-6">
+                <p className="font-display text-3xl text-mauve">0{i + 1}</p>
+                <h3 className="mt-4 text-xl">{t}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{d}</p>
               </li>
             ))}
           </ol>
